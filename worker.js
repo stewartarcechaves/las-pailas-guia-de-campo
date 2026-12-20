@@ -1,5 +1,5 @@
-const CACHE='las-pailas-guide-earth-v2';
-const urls=['./','./index.html','./terrain.js','./satellite.jpg','./field.js','./icon-192.png','./icon-512.png','./manifest.webmanifest','./mapa-volcan.pdf','./flora-fauna.pdf'];
+const CACHE='las-pailas-guide-earth-photo-v3';
+const urls=['./','./index.html','./terrain.js','./satellite.jpg','./animals/howler.jpg','./animals/cap.jpg','./animals/coati.jpg','./animals/motmot.jpg','./animals/thrush.jpg','./animals/toucan.jpg','./animals/agouti.jpg','./animals/iguana.jpg','./animals/ant.jpg','./field.js','./icon-192.png','./icon-512.png','./manifest.webmanifest','./mapa-volcan.pdf','./flora-fauna.pdf'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(urls)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('las-pailas-guide-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('message',e=>{if(e.data?.type==='ready'&&e.ports[0])e.waitUntil(caches.open(CACHE).then(async c=>e.ports[0].postMessage({ok:(await Promise.all(urls.map(u=>c.match(u)))).every(Boolean)})).catch(()=>e.ports[0].postMessage({ok:false})));});
